@@ -12,7 +12,9 @@ import {
   Unlink,
   ExternalLink,
   FileText,
-  Download
+  Download,
+  Sparkles, // New: For Summarize Notes button
+  ClipboardList // New: For Extract Action Items button
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -43,10 +45,26 @@ export function NotesSaveButton({ analysisId, notesContent, onSave }: NotesSaveB
   const [syncStatus, setSyncStatus] = useState<'idle' | 'syncing' | 'success' | 'error'>('idle');
   const { connection: driveConnection, updateConnection } = useGoogleDriveConnection(analysisId);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(false); // Used for Google OAuth connection loading
+
+  // State for AI features
+  const [summarizing, setSummarizing] = useState(false);
+  const [extracting, setExtracting] = useState(false);
+  const [aiResultsOpen, setAiResultsOpen] = useState(false);
+  const [summaryResults, setSummaryResults] = useState<{ keyPoints: string[]; decisions: string[]; highlights: string[]; } | null>(null);
+  const [actionItemsResults, setActionItemsResults] = useState<{ task: string; owner?: string; dueDate?: string; }[] | null>(null);
+  const [aiResultType, setAiResultType] = useState<'summary' | 'actionItems' | null>(null);
+
 
   const handleSave = async () => {
     setSaving(true);
+    // Reset AI related states if they were previously open
+    setSummarizing(false);
+    setExtracting(false);
+    setAiResultsOpen(false);
+    setSummaryResults(null);
+    setActionItemsResults(null);
+    setAiResultType(null);
     setSyncStatus('idle');
 
     try {
@@ -114,7 +132,88 @@ export function NotesSaveButton({ analysisId, notesContent, onSave }: NotesSaveB
     await new Promise(resolve => setTimeout(resolve, 1500));
   };
 
+  const handleSummarizeNotes = async () => {
+    setSummarizing(true);
+    setAiResultsOpen(true);
+    setAiResultType('summary');
+    setSummaryResults(null); // Clear previous results
+    setActionItemsResults(null); // Clear previous results
+
+    try {
+      // Simulate API call to your backend/Gemini function
+      const response = await fetch(
+        `https://${process.env.SUPABASE_URL || 'placeholder'}/functions/v1/make-server-0115f08a/summarize-notes`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            analysisId,
+            notesContent
+          })
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('Failed to summarize notes');
+      }
+
+      const data = await response.json();
+      setSummaryResults(data);
+      toast.success('Notes summarized successfully!');
+    } catch (error) {
+      console.error('Summarize error:', error);
+      toast.error('Failed to summarize notes');
+      setSummaryResults(null);
+      setAiResultsOpen(false);
+    } finally {
+      setSummarizing(false);
+    }
+  };
+
+  const handleExtractActionItems = async () => {
+    setExtracting(true);
+    setAiResultsOpen(true);
+    setAiResultType('actionItems');
+    setSummaryResults(null); // Clear previous results
+    setActionItemsResults(null); // Clear previous results
+
+    try {
+      // Simulate API call to your backend/Gemini function
+      const response = await fetch(
+        `https://${process.env.SUPABASE_URL || 'placeholder'}/functions/v1/make-server-0115f08a/extract-action-items`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            analysisId,
+            notesContent
+          })
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('Failed to extract action items');
+      }
+
+      const data = await response.json();
+      setActionItemsResults(data);
+      toast.success('Action items extracted successfully!');
+    } catch (error) {
+      console.error('Extract action items error:', error);
+      toast.error('Failed to extract action items');
+      setActionItemsResults(null);
+      setAiResultsOpen(false);
+    } finally {
+      setExtracting(false);
+    }
+  };
+
   const handleConnect = async () => {
+    setLoading(true); // Indicate loading for connection process
     try {
       // Check if OAuth is configured
       const clientId = localStorage.getItem('google_oauth_client_id');
@@ -228,58 +327,88 @@ export function NotesSaveButton({ analysisId, notesContent, onSave }: NotesSaveB
 
   return (
     <>
-      <DropdownMenu>
-        <div className="flex items-center gap-0">
-          {/* Main Save Button */}
-          <Button
-            onClick={handleSave}
-            disabled={saving}
-            size="sm"
-            className="bg-[#3B82F6] hover:bg-[#2563EB] text-white h-8 px-3 transition-all duration-200 rounded-r-none shadow-sm"
-          >
-            {saving ? (
-              <>
-                <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
-                Saving...
-              </>
-            ) : (
-              <>
-                <Save className="h-3.5 w-3.5 mr-1.5" />
-                Save {driveConnection.connected && driveConnection.autoSync ? '& Sync' : ''}
-              </>
-            )}
-          </Button>
+      <div className="flex items-center gap-2">
+        {/* AI Buttons */}
+        <Button
+          onClick={handleSummarizeNotes}
+          disabled={summarizing || extracting || saving}
+          size="sm"
+          className="bg-purple-500 hover:bg-purple-600 text-white h-8 px-3 transition-all duration-200 shadow-sm"
+        >
+          {summarizing ? (
+            <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
+          ) : (
+            <Sparkles className="h-3.5 w-3.5 mr-1.5" />
+          )}
+          Summarize Notes
+        </Button>
+        <Button
+          onClick={handleExtractActionItems}
+          disabled={summarizing || extracting || saving}
+          size="sm"
+          className="bg-emerald-500 hover:bg-emerald-600 text-white h-8 px-3 transition-all duration-200 shadow-sm"
+        >
+          {extracting ? (
+            <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
+          ) : (
+            <ClipboardList className="h-3.5 w-3.5 mr-1.5" />
+          )}
+          Extract Action Items
+        </Button>
 
-          {/* Dropdown Trigger */}
-          <DropdownMenuTrigger asChild>
+        {/* Existing Save Button Group */}
+        <DropdownMenu>
+          <div className="flex items-center gap-0">
+            {/* Main Save Button */}
             <Button
+              onClick={handleSave}
+              disabled={saving || summarizing || extracting}
               size="sm"
-              className="bg-[#3B82F6] hover:bg-[#2563EB] text-white h-8 px-2 transition-all duration-200 rounded-l-none border-l border-blue-400/30 shadow-sm"
-              disabled={saving}
+              className="bg-[#3B82F6] hover:bg-[#2563EB] text-white h-8 px-3 transition-all duration-200 rounded-r-none shadow-sm"
             >
-              <ChevronDown className="h-3.5 w-3.5" />
+              {saving ? (
+                <>
+                  <Loader2 className="h-3.5 w-3.5 mr-1.5 animate-spin" />
+                  Saving...
+                </>
+              ) : (
+                <>
+                  <Save className="h-3.5 w-3.5 mr-1.5" />
+                  Save {driveConnection.connected && driveConnection.autoSync ? '& Sync' : ''}
+                </>
+              )}
             </Button>
-          </DropdownMenuTrigger>
-        </div>
 
-        <DropdownMenuContent align="end" className="w-64">
-          <DropdownMenuLabel className="flex items-center justify-between">
-            <span>Save Options</span>
-            {driveConnection.connected && (
-              <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200 text-xs">
-                <CheckCircle2 className="h-3 w-3 mr-1" />
-                Connected
-              </Badge>
-            )}
-          </DropdownMenuLabel>
-          
-          <DropdownMenuSeparator />
+            {/* Dropdown Trigger */}
+            <DropdownMenuTrigger asChild>
+              <Button
+                size="sm"
+                className="bg-[#3B82F6] hover:bg-[#2563EB] text-white h-8 px-2 transition-all duration-200 rounded-l-none border-l border-blue-400/30 shadow-sm"
+                disabled={saving || summarizing || extracting}
+              >
+                <ChevronDown className="h-3.5 w-3.5" />
+              </Button>
+            </DropdownMenuTrigger>
+          </div>
 
-          {/* Save Actions */}
-          <DropdownMenuItem onClick={handleSave} disabled={saving}>
-            <Save className="h-4 w-4 mr-2" />
-            Save Notes Locally
-          </DropdownMenuItem>
+          <DropdownMenuContent align="end" className="w-64">
+            <DropdownMenuLabel className="flex items-center justify-between">
+              <span>Save Options</span>
+              {driveConnection.connected && (
+                <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200 text-xs">
+                  <CheckCircle2 className="h-3 w-3 mr-1" />
+                  Connected
+                </Badge>
+              )}
+            </DropdownMenuLabel>
+            
+            <DropdownMenuSeparator />
+
+            {/* Save Actions */}
+            <DropdownMenuItem onClick={handleSave} disabled={saving || summarizing || extracting}>
+              <Save className="h-4 w-4 mr-2" />
+              Save Notes Locally
+            </DropdownMenuItem>
 
           <DropdownMenuItem onClick={handleDownloadPDF} disabled={saving}>
             <Download className="h-4 w-4 mr-2" />
@@ -394,9 +523,111 @@ export function NotesSaveButton({ analysisId, notesContent, onSave }: NotesSaveB
                 </div>
               </div>
             </>
-          )}
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div> {/* End of main button container */}
+
+      {/* AI Results Dialog */}
+      <Dialog open={aiResultsOpen} onOpenChange={setAiResultsOpen}>
+        <DialogContent className="sm:max-w-[600px] max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              {aiResultType === 'summary' && <Sparkles className="h-5 w-5 text-purple-600" />}
+              {aiResultType === 'actionItems' && <ClipboardList className="h-5 w-5 text-emerald-600" />}
+              AI {aiResultType === 'summary' ? 'Summary' : 'Action Items'}
+            </DialogTitle>
+            <DialogDescription>
+              AI-generated {aiResultType === 'summary' ? 'summary of your notes' : 'action items from your notes'}.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-4">
+            {(summarizing || extracting) && (
+              <div className="flex items-center justify-center space-x-2 text-muted-foreground">
+                <Loader2 className="h-5 w-5 animate-spin" />
+                <span>Generating {aiResultType === 'summary' ? 'summary' : 'action items'}...</span>
+              </div>
+            )}
+
+            {aiResultType === 'summary' && summaryResults && (
+              <div className="space-y-4">
+                <Card className="p-4">
+                  <h4 className="text-sm font-semibold mb-2">Key Points</h4>
+                  {summaryResults.keyPoints.length > 0 ? (
+                    <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-1">
+                      {summaryResults.keyPoints.map((point, index) => (
+                        <li key={index}>{point}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-sm text-muted-foreground">No key points identified.</p>
+                  )}
+                </Card>
+                <Card className="p-4">
+                  <h4 className="text-sm font-semibold mb-2">Decisions</h4>
+                  {summaryResults.decisions.length > 0 ? (
+                    <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-1">
+                      {summaryResults.decisions.map((decision, index) => (
+                        <li key={index}>{decision}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-sm text-muted-foreground">No decisions identified.</p>
+                  )}
+                </Card>
+                <Card className="p-4">
+                  <h4 className="text-sm font-semibold mb-2">Highlights</h4>
+                  {summaryResults.highlights.length > 0 ? (
+                    <ul className="list-disc pl-5 text-sm text-muted-foreground space-y-1">
+                      {summaryResults.highlights.map((highlight, index) => (
+                        <li key={index}>{highlight}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-sm text-muted-foreground">No highlights identified.</p>
+                  )}
+                </Card>
+              </div>
+            )}
+
+            {aiResultType === 'actionItems' && actionItemsResults && (
+              <div className="space-y-4">
+                {actionItemsResults.length > 0 ? (
+                  actionItemsResults.map((item, index) => (
+                    <Card key={index} className="p-4 flex items-start space-x-3">
+                      <CheckCircle2 className="h-5 w-5 text-blue-500 mt-1 flex-shrink-0" />
+                      <div className="flex-grow">
+                        <p className="font-medium text-sm">{item.task}</p>
+                        <div className="text-xs text-muted-foreground mt-1 flex flex-wrap gap-2">
+                          {item.owner && (
+                            <Badge variant="secondary" className="bg-blue-50 text-blue-700 border-blue-200">
+                              Owner: {item.owner}
+                            </Badge>
+                          )}
+                          {item.dueDate && (
+                            <Badge variant="secondary" className="bg-purple-50 text-purple-700 border-purple-200">
+                              Due: {item.dueDate}
+                            </Badge>
+                          )}
+                        </div>
+                      </div>
+                    </Card>
+                  ))
+                ) : (
+                  <p className="text-sm text-muted-foreground text-center p-4">
+                    No action items found in the notes.
+                  </p>
+                )}
+              </div>
+            )}
+
+            {!summarizing && !extracting && !summaryResults && !actionItemsResults && (
+              <p className="text-sm text-muted-foreground text-center p-4">
+                No results to display. Click a button to generate AI insights.
+              </p>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Google Drive Settings Dialog */}
       <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}>
