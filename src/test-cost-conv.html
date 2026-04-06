@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cost/Conv Detection Test</title>
+</head>
+<body>
+    <h1>🧪 Cost/Conv Detection Test</h1>
+    <p>Test different cost per conversion column names to verify they are detected as AVERAGE metrics (not SUM):</p>
+    
+    <h2>✅ Should be AVERAGED (cost per conversion):</h2>
+    <ul>
+        <li><strong>cost/conv</strong> → CPA, preferSum=false</li>
+        <li><strong>cost_conv</strong> → CPA, preferSum=false</li>
+        <li><strong>cost per conversion</strong> → CPA, preferSum=false</li>
+        <li><strong>cost_per_conversion</strong> → CPA, preferSum=false</li>
+        <li><strong>cpa</strong> → CPA, preferSum=false</li>
+        <li><strong>average_cpa</strong> → CPA, preferSum=false</li>
+        <li><strong>cpc</strong> → CPC, preferSum=false</li>
+        <li><strong>cpm</strong> → CPM, preferSum=false</li>
+    </ul>
+    
+    <h2>✅ Should be SUMMED (conversion counts):</h2>
+    <ul>
+        <li><strong>conversions</strong> → Count, preferSum=true</li>
+        <li><strong>conv</strong> → Count, preferSum=true</li>
+        <li><strong>total conversions</strong> → Count, preferSum=true</li>
+        <li><strong>conversion count</strong> → Count, preferSum=true</li>
+    </ul>
+    
+    <h2>🔍 Detection Logic:</h2>
+    <pre>
+    Marketing Dictionary:
+    - 'cost/conv' → aliases for CPA → preferSum: false ✅
+    
+    Server Logic:
+    - columnLower.includes('conv') && !columnLower.includes('cost') → shouldSum = true (conversions)
+    - columnLower.includes('cost') && includes('/conv') → shouldSum = false (cost/conv)
+    
+    Chart Processor:
+    - isAverageMetric includes cost/conv patterns → average aggregation ✅
+    
+    KPI Cards:
+    - cost/conv patterns → 'avg' display type ✅
+    </pre>
+    
+    <p><strong>Expected Result:</strong> Cost/conv shows as averaged currency ($X.XX), conversions show as summed integers (X)</p>
+</body>
+</html>

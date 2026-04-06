@@ -1,0 +1,43 @@
+/* 🎯 Modern Toggle Tabs - Gen Z Aesthetic */
+
+/* Taller, more modern tabs with gradient backgrounds */
+[data-slot="tabs-list"] {
+  background: linear-gradient(135deg, #f1f3ff 0%, #fafbff 100%);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 102, 255, 0.06);
+  height: 56px !important;
+  padding: 4px !important;
+  border-radius: 14px !important;
+}
+
+[data-slot="tabs-trigger"] {
+  height: 48px !important;
+  padding: 12px 20px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  border-radius: 10px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Active state with vibrant gradient */
+[data-slot="tabs-trigger"][data-state="active"] {
+  background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%) !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3), 
+              0 2px 4px rgba(59, 130, 246, 0.2) !important;
+  transform: translateY(-1px);
+}
+
+/* Inactive hover state */
+[data-slot="tabs-trigger"][data-state="inactive"]:hover {
+  background: rgba(59, 130, 246, 0.08) !important;
+  transform: translateY(-1px);
+}
+
+/* Icon styling within tabs */
+[data-slot="tabs-trigger"] svg {
+  width: 18px !important;
+  height: 18px !important;
+  margin-right: 8px !important;
+}

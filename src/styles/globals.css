@@ -1,0 +1,644 @@
+@custom-variant dark (&:is(.dark *));
+/* 🎯 Modern Toggle Tabs - Gen Z Aesthetic (inlined from modern-tabs.css) */
+
+/* Taller, more modern tabs with solid background - NO GRADIENTS */
+[data-slot="tabs-list"] {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 102, 255, 0.06);
+  height: 56px !important;
+  padding: 4px !important;
+  border-radius: 14px !important;
+}
+
+[data-slot="tabs-trigger"] {
+  height: 48px !important;
+  padding: 12px 20px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  border-radius: 10px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Active state with solid bright blue - NO GRADIENT */
+[data-slot="tabs-trigger"][data-state="active"] {
+  background: #3B82F6 !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3), 
+              0 2px 4px rgba(59, 130, 246, 0.2) !important;
+  transform: translateY(-1px);
+}
+
+/* Inactive hover state */
+[data-slot="tabs-trigger"][data-state="inactive"]:hover {
+  background: rgba(59, 130, 246, 0.08) !important;
+  transform: translateY(-1px);
+}
+
+/* Icon styling within tabs */
+[data-slot="tabs-trigger"] svg {
+  width: 18px !important;
+  height: 18px !important;
+  margin-right: 8px !important;
+}
+
+:root {
+  --font-size: 16px;
+  /* Gen Z Marketing Theme - Vibrant & Modern */
+  --background: #fafbff;
+  --foreground: #1a1d29;
+  --card: #ffffff;
+  --card-foreground: #1a1d29;
+  --popover: #ffffff;
+  --popover-foreground: #1a1d29;
+  /* Electric Blue Primary - Modern & Trustworthy - Updated to match landing page */
+  --primary: #3B82F6;
+  --primary-foreground: #ffffff;
+  /* Vibrant Purple Secondary - Creative & Innovative */
+  --secondary: #8b5cf6;
+  --secondary-foreground: #ffffff;
+  /* Soft backgrounds with subtle gradients */
+  --muted: #f1f3ff;
+  --muted-foreground: #64748b;
+  /* Electric Green Accent - Growth & Success */
+  --accent: #10b981;
+  --accent-foreground: #ffffff;
+  /* Hot Orange for alerts - Attention-grabbing */
+  --destructive: #ff6b35;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: transparent;
+  --input-background: #f8fafc;
+  --switch-background: #cbd5e1;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #3B82F6;
+  /* Marketing Tool Chart Colors - Vibrant & Data-friendly */
+  --chart-1: #3B82F6; /* Electric Blue - Updated to match */
+  --chart-2: #8b5cf6; /* Vibrant Purple */
+  --chart-3: #10b981; /* Electric Green */
+  --chart-4: #f59e0b; /* Bright Orange */
+  --chart-5: #ef4444; /* Vivid Red */
+  --radius: 0.75rem;
+  /* Marketing Dashboard Sidebar */
+  --sidebar: #f8faff;
+  --sidebar-foreground: #1a1d29;
+  --sidebar-primary: #3B82F6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1f3ff;
+  --sidebar-accent-foreground: #64748b;
+  --sidebar-border: #e2e8f0;
+  --sidebar-ring: #3B82F6;
+  
+  /* Additional Gen Z Marketing Colors */
+  --marketing-gradient-start: #3B82F6;
+  --marketing-gradient-end: #8b5cf6;
+  --success-bright: #10b981;
+  --warning-bright: #f59e0b;
+  --error-bright: #ef4444;
+  --info-bright: #06b6d4;
+}
+
+.dark {
+  /* Dark Mode Gen Z Marketing Theme */
+  --background: #0f0f17;
+  --foreground: #f8fafc;
+  --card: #1a1d29;
+  --card-foreground: #f8fafc;
+  --popover: #1a1d29;
+  --popover-foreground: #f8fafc;
+  /* Electric Blue Primary - Glows in dark */
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  /* Vibrant Purple Secondary */
+  --secondary: #a855f7;
+  --secondary-foreground: #ffffff;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  /* Electric Green Accent */
+  --accent: #22d3ee;
+  --accent-foreground: #0f172a;
+  /* Hot Orange for alerts */
+  --destructive: #f97316;
+  --destructive-foreground: #ffffff;
+  --border: #334155;
+  --input: #1e293b;
+  --ring: #3b82f6;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  /* Dark Mode Chart Colors - More vibrant */
+  --chart-1: #3b82f6; /* Bright Blue */
+  --chart-2: #a855f7; /* Vibrant Purple */
+  --chart-3: #22d3ee; /* Electric Cyan */
+  --chart-4: #f59e0b; /* Bright Orange */
+  --chart-5: #f43f5e; /* Vivid Pink */
+  --sidebar: #1a1d29;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #3b82f6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #94a3b8;
+  --sidebar-border: #334155;
+  --sidebar-ring: #3b82f6;
+  
+  /* Dark Mode Marketing Colors */
+  --marketing-gradient-start: #3b82f6;
+  --marketing-gradient-end: #a855f7;
+  --success-bright: #22d3ee;
+  --warning-bright: #f59e0b;
+  --error-bright: #f43f5e;
+  --info-bright: #06b6d4;
+}
+
+@theme inline {
+  /* Font Family Overrides */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* Gen Z Marketing Custom Colors */
+  --color-marketing-gradient-start: var(--marketing-gradient-start);
+  --color-marketing-gradient-end: var(--marketing-gradient-end);
+  --color-success-bright: var(--success-bright);
+  --color-warning-bright: var(--warning-bright);
+  --color-error-bright: var(--error-bright);
+  --color-info-bright: var(--info-bright);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* 📱 MOBILE OPTIMIZATIONS */
+
+/* Prevent text size adjustment on orientation change (iOS) */
+html {
+  -webkit-text-size-adjust: 100%;
+  -moz-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Smooth scrolling for mobile */
+html {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Prevent horizontal scroll on mobile */
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Touch-friendly tap targets - minimum 44x44px */
+button,
+a,
+input[type="button"],
+input[type="submit"],
+[role="button"] {
+  min-width: 44px;
+}
+
+/* Improve touch response */
+button,
+a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Mobile-friendly inputs */
+input,
+textarea,
+select {
+  font-size: 16px; /* Prevents zoom on iOS */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Prevent double-tap zoom */
+* {
+  touch-action: pan-y pinch-zoom;
+}
+
+/* Mobile toast notifications */
+.mobile-toast {
+  font-size: 14px !important;
+  padding: 12px 16px !important;
+}
+
+/* Safe area insets for notched devices */
+@supports (padding: env(safe-area-inset-top)) {
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* Responsive containers */
+@media (max-width: 640px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Mobile-optimized scrollbars */
+@media (max-width: 768px) {
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 2px;
+  }
+}
+
+/* Improve mobile performance */
+* {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+/* Rich Text Editor Toolbar Visibility */
+.richtext-toolbar {
+  min-height: 60px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  position: relative !important;
+  z-index: 10 !important;
+  background: linear-gradient(to right, rgba(var(--color-muted), 0.5), rgba(var(--color-muted), 0.3)) !important;
+  border-bottom: 1px solid var(--color-border) !important;
+  padding: 0.75rem !important;
+}
+
+/* Rich Text Editor Container */
+.richtext-container {
+  min-height: 400px !important;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: white;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Rich Text Editor Content Area */
+.richtext-content {
+  flex: 1;
+  min-height: 300px !important;
+}
+
+/* Calendar Grid Fixes */
+.grid.grid-cols-7 {
+  background-color: white;
+}
+
+.grid.grid-cols-7 > div {
+  color: var(--color-foreground);
+  background-color: white;
+}
+
+.grid.grid-cols-7 > div:not(.bg-muted\\\/20) {
+  color: var(--color-foreground) !important;
+}
+
+/* Calendar Day Headers */
+.grid.grid-cols-7.bg-muted\\\/30 {
+  background-color: var(--color-muted);
+}
+
+.grid.grid-cols-7.bg-muted\\\/30 > div {
+  color: var(--color-muted-foreground);
+}
+
+/* Calendar Icon Visibility Fix */
+[data-lucide="calendar"] {
+  color: var(--color-muted-foreground) !important;
+  opacity: 0.7;
+}
+
+/* Button Calendar Icons */
+button [data-lucide="calendar"] {
+  color: var(--color-muted-foreground) !important;
+  opacity: 0.8;
+}
+
+/* Ensure calendar icons are never white/invisible */
+.lucide-calendar {
+  color: var(--color-muted-foreground) !important;
+  opacity: 0.8;
+}
+
+/* Premium SMART Goals Dashboard Styling */
+.smart-goals-dialog {
+  /* Custom scrollbar for premium feel */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--color-primary), 0.3) transparent;
+}
+
+.smart-goals-dialog::-webkit-scrollbar {
+  width: 6px;
+}
+
+.smart-goals-dialog::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.smart-goals-dialog::-webkit-scrollbar-thumb {
+  background: rgba(var(--color-primary), 0.3);
+  border-radius: 3px;
+}
+
+.smart-goals-dialog::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--color-primary), 0.5);
+}
+
+/* Enhanced card hover effects */
+.goal-card-premium {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.goal-card-premium:hover {
+  transform: translateY(-8px);
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(var(--color-primary), 0.05);
+}
+
+/* Premium gradient animations - used for minimized charts and other effects */
+@keyframes shimmer {
+  0% { 
+    transform: translateX(-100%); 
+    background-position: -200% center;
+  }
+  100% { 
+    transform: translateX(100%); 
+    background-position: 200% center;
+  }
+}
+
+@keyframes dropdownSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes iconPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Custom scrollbar for platform icon dropdown */
+.platform-icon-dropdown::-webkit-scrollbar {
+  width: 8px;
+}
+
+.platform-icon-dropdown::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+.platform-icon-dropdown::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #94a3b8, #64748b);
+  border-radius: 10px;
+}
+
+.platform-icon-dropdown::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #64748b, #475569);
+}
+
+.premium-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-shimmer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.1), 
+    transparent
+  );
+  transform: translateX(-100%);
+  animation: shimmer 2s infinite;
+}
+
+/* Enhanced ContentEditable Strategy Editor */
+[contenteditable="true"] {
+  outline: none !important;
+  border: none !important;
+  direction: ltr !important;
+  unicode-bidi: normal !important;
+  text-align: left !important;
+}
+
+[contenteditable="true"]:focus {
+  outline: none !important;
+}
+
+/* Override any inherited styles that might affect text direction */
+[contenteditable="true"] * {
+  direction: ltr !important;
+  unicode-bidi: normal !important;
+  color: var(--foreground) !important;
+}
+
+/* Allow formatting elements to display properly */
+[contenteditable="true"] strong,
+[contenteditable="true"] b {
+  font-weight: 700 !important;
+}
+
+[contenteditable="true"] em,
+[contenteditable="true"] i {
+  font-style: italic !important;
+}
+
+[contenteditable="true"] u {
+  text-decoration: underline !important;
+}
+
+/* List formatting support */
+[contenteditable="true"] ul {
+  list-style-type: disc !important;
+  margin-left: 2rem !important;
+  padding-left: 1rem !important;
+  text-align: left !important;
+}
+
+[contenteditable="true"] ol {
+  list-style-type: decimal !important;
+  margin-left: 2rem !important;
+  padding-left: 1rem !important;
+  text-align: left !important;
+}
+
+[contenteditable="true"] li {
+  display: list-item !important;
+  margin-left: 0 !important;
+  text-align: left !important;
+}
+
+/* Allow text alignment to work - don't force left on everything */
+[contenteditable="true"] div[style*="text-align: center"],
+[contenteditable="true"] p[style*="text-align: center"],
+[contenteditable="true"] [style*="text-align: center"] {
+  text-align: center !important;
+}
+
+[contenteditable="true"] div[style*="text-align: right"],
+[contenteditable="true"] p[style*="text-align: right"],
+[contenteditable="true"] [style*="text-align: right"] {
+  text-align: right !important;
+}
+
+[contenteditable="true"] div[style*="text-align: left"],
+[contenteditable="true"] p[style*="text-align: left"],
+[contenteditable="true"] [style*="text-align: left"] {
+  text-align: left !important;
+}
+
+/* Ensure normal text appearance when user types */
+[contenteditable="true"]:not(:empty) {
+  color: var(--foreground) !important;
+}
+
+/* Style active content to override placeholder styles */
+[contenteditable="true"] div:not([style*="color: #94a3b8"]) {
+  color: var(--foreground) !important;
+}
+
+/* Ensure typed text is normal by default, but allow formatting tags */
+[contenteditable="true"]:focus div:not(strong):not(em):not(u),
+[contenteditable="true"]:focus p:not(strong):not(em):not(u),
+[contenteditable="true"]:focus span:not(strong):not(em):not(u) {
+  color: var(--foreground) !important;
+}

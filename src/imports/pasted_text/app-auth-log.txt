@@ -1,0 +1,65 @@
+
+f5965bc……769d3dcbf9.js:65154 
+(index)
+timestamp
+message
+data
+0	'2026-03-17T00:14:23.949Z'	'🔄 [PAGE LOAD] App.tsx loaded'	{…}
+1	'2026-03-17T00:14:24.002Z'	'❌ [INITIAL_SESSION] No session found on page load'	{…}
+2	'2026-03-17T00:14:24.003Z'	'🔐 [AUTH_EVENT] INITIAL_SESSION'	{…}
+3	'2026-03-17T00:14:29.384Z'	'📍 [UPLOAD] UploadInterface mounted'	{…}
+4	'2026-03-17T00:14:30.137Z'	'🔍 [TRIGGER 1] GoogleSignInModal opened - checking existing session'	
+5	'2026-03-17T00:14:30.137Z'	'🚨 [TRIGGER - UPLOAD] Sign-in modal OPENED from UploadInterface'	{…}
+6	'2026-03-17T00:14:30.152Z'	'❌ [TRIGGER 1] No session found, modal will stay open'	
+7	'2026-03-17T00:14:31.023Z'	'🔍 [TRIGGER 2] handleGoogleSignIn called - User clicked sign-in button'	
+8	'2026-03-17T00:14:31.051Z'	'🔍 [TRIGGER 2] Session check result:'	{…}
+9	'2026-03-17T00:14:31.052Z'	'🚨 [TRIGGER 2] No session found - CALLING signInWithOAuth()'	
+10	'2026-03-17T00:14:31.052Z'	'📋 Flags saved:'	{…}
+11	'2026-03-17T00:14:31.152Z'	'🔄 [TRIGGER 2] Starting OAuth flow with redirectTo:'	'https://datainsight.la/dashboard'
+12	'2026-03-17T00:14:31.153Z'	'🔄 [TRIGGER 2] signInWithOAuth result:'	{…}
+13	'2026-03-17T00:14:35.567Z'	'🔄 [PAGE LOAD] App.tsx loaded'	{…}
+14	'2026-03-17T00:14:35.579Z'	'🎯 [DASHBOARD MOUNT] Dashboard state active'	{…}
+15	'2026-03-17T00:14:35.610Z'	'❌ [INITIAL_SESSION] No session found on page load'	{…}
+16	'2026-03-17T00:14:35.610Z'	'🎯 [DASHBOARD MOUNT] Dashboard state active'	{…}
+17	'2026-03-17T00:14:35.610Z'	'🔐 [AUTH_EVENT] INITIAL_SESSION'	{…}
+18	'2026-03-17T00:14:38.868Z'	'📍 [UPLOAD] UploadInterface mounted'	{…}
+19	'2026-03-17T00:22:07.692Z'	'🔄 [PAGE LOAD] App.tsx loaded'	{…}
+20	'2026-03-17T00:22:07.698Z'	'📍 [UPLOAD] UploadInterface mounted'	{…}
+21	'2026-03-17T00:22:07.698Z'	'⏳ [UPLOAD] Auth still loading, blocking UI interactions'	{…}
+22	'2026-03-17T00:22:07.731Z'	'❌ [INITIAL_SESSION] No session found on page load'	{…}
+23	'2026-03-17T00:22:07.732Z'	'🔐 [AUTH_EVENT] INITIAL_SESSION'	{…}
+24	'2026-03-17T00:22:08.247Z'	'📍 [UPLOAD] UploadInterface UNMOUNTED'	{…}
+25	'2026-03-17T00:22:09.460Z'	'📍 [UPLOAD] UploadInterface mounted'	{…}
+26	'2026-03-17T00:22:10.329Z'	'🔍 [TRIGGER 1] GoogleSignInModal opened - checking existing session'	
+27	'2026-03-17T00:22:10.329Z'	'🚨 [TRIGGER - UPLOAD] Sign-in modal OPENED from UploadInterface'	{…}
+28	'2026-03-17T00:22:10.346Z'	'❌ [TRIGGER 1] No session found, modal will stay open'	
+29	'2026-03-17T00:22:10.996Z'	'🔍 [TRIGGER 2] handleGoogleSignIn called - User clicked sign-in button'	
+30	'2026-03-17T00:22:11.013Z'	'🔍 [TRIGGER 2] Session check result:'	{…}
+31	'2026-03-17T00:22:11.013Z'	'🚨 [TRIGGER 2] No session found - CALLING signInWithOAuth()'	
+32	'2026-03-17T00:22:11.013Z'	'📋 Flags saved:'	{…}
+33	'2026-03-17T00:22:11.114Z'	'🔄 [TRIGGER 2] Starting OAuth flow with redirectTo:'	'https://datainsight.la/dashboard'
+34	'2026-03-17T00:22:11.116Z'	'🔄 [TRIGGER 2] signInWithOAuth result:'	{…}
+35	'2026-03-17T00:22:15.012Z'	'🔄 [PAGE LOAD] App.tsx loaded'	{…}
+36	'2026-03-17T00:22:15.533Z'	'🔐 [AUTH_EVENT] SIGNED_IN'	{…}
+37	'2026-03-17T00:22:15.536Z'	'🔐 [AUTH_EVENT] SIGNED_IN'	{…}
+38	'2026-03-17T00:22:15.551Z'	'✅ [INITIAL_SESSION] Session found on page load'	{…}
+39	'2026-03-17T00:22:15.552Z'	'🔐 [AUTH_EVENT] INITIAL_SESSION'	{…}
+40	'2026-03-17T00:22:16.054Z'	'🎯 [DASHBOARD MOUNT] Dashboard state active'	{…}
+Array(41)
+(41) [{…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}, {…}]
+f5965bc……769d3dcbf9.js:12909 GoTrueClient@sb-lijoluypkugpsjouhugy-auth-token:0 (2.99.2) 2026-03-17T00:22:45.536Z #_autoRefreshTokenTick() begin
+f5965bc……769d3dcbf9.js:12909 GoTrueClient@sb-lijoluypkugpsjouhugy-auth-token:0 (2.99.2) 2026-03-17T00:22:45.536Z #_acquireLock begin 0
+f5965bc……769d3dcbf9.js:12909 GoTrueClient@sb-lijoluypkugpsjouhugy-auth-token:0 (2.99.2) 2026-03-17T00:22:45.537Z #_acquireLock lock acquired for storage key sb-lijoluypkugpsjouhugy-auth-token
+f5965bc……769d3dcbf9.js:12909 GoTrueClient@sb-lijoluypkugpsjouhugy-auth-token:0 (2.99.2) 2026-03-17T00:22:45.537Z #_useSession begin
+f5965bc……769d3dcbf9.js:12909 GoTrueClient@sb-lijoluypkugpsjouhugy-auth-token:0 (2.99.2) 2026-03-17T00:22:45.537Z #__loadSession() begin
+f5965bc……769d3dcbf9.js:12909 GoTrueClient@sb-lijoluypkugpsjouhugy-auth-token:0 (2.99.2) 2026-03-17T00:22:45.537Z #getSession() session from storage 
+{access_token: 'eyJhbGciOiJIUzI1NiIsImtpZCI6InZiQnZGTzZnRWtCUDR4S2…HNlfQ.L9vrAtBE57uKq_77r2e7rU-elBlfr8-esjhLau0jgdE', token_type: 'bearer', expires_in: 3600, expires_at: 1773710535, refresh_token: 'fquzwbac2err', …}
+f5965bc……769d3dcbf9.js:12909 GoTrueClient@sb-lijoluypkugpsjouhugy-auth-token:0 (2.99.2) 2026-03-17T00:22:45.537Z #__loadSession() session has not expired expires_at 1773710535
+f5965bc……769d3dcbf9.js:12909 GoTrueClient@sb-lijoluypkugpsjouhugy-auth-token:0 (2.99.2) 2026-03-17T00:22:45.537Z #__loadSession() end
+f5965bc……769d3dcbf9.js:12909 GoTrueClient@sb-lijoluypkugpsjouhugy-auth-token:0 (2.99.2) 2026-03-17T00:22:45.537Z #_autoRefreshTokenTick() access token expires in 118 ticks, a tick lasts 30000ms, refresh threshold is 3 ticks
+f5965bc……769d3dcbf9.js:12909 GoTrueClient@sb-lijoluypkugpsjouhugy-auth-token:0 (2.99.2) 2026-03-17T00:22:45.537Z #_useSession end
+f5965bc……769d3dcbf9.js:12909 GoTrueClient@sb-lijoluypkugpsjouhugy-auth-token:0 (2.99.2) 2026-03-17T00:22:45.537Z #_autoRefreshTokenTick() end
+f5965bc……769d3dcbf9.js:12909 GoTrueClient@sb-lijoluypkugpsjouhugy-auth-token:0 (2.99.2) 2026-03-17T00:22:45.537Z #_acquireLock lock released for storage key sb-lijoluypkugpsjouhugy-auth-token
+f5965bc……769d3dcbf9.js:12909 GoTrueClient@sb-lijoluypkugpsjouhugy-auth-token:0 (2.99.2) 2026-03-17T00:22:45.538Z #_acquireLock end
+﻿
+
